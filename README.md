@@ -1,47 +1,46 @@
-# Lughati — Belajar Bahasa Arab
+# Lughati MTs — Petualangan Bahasa Arab
 
-Website pembelajaran bahasa Arab untuk pemula. Dibangun dengan HTML, CSS, dan JavaScript murni sehingga ringan, tanpa framework, tanpa database, dan mudah di-deploy ke GitHub Pages atau Vercel.
+Website pembelajaran Bahasa Arab untuk jenjang Madrasah Tsanawiyah (MTs), berfokus pada **Mufradat** dan **Hiwar/Muhadatsah**.
 
 ## Fitur
-- **Materi:** 8 topik dasar dengan kosakata Arab, transliterasi, arti, dan catatan.
-- **Latihan:** kuis pilihan ganda acak dengan skor dan umpan balik.
-- **Game:** permainan mencocokkan kata Arab dengan artinya.
-- **Progres:** pencapaian tersimpan di `localStorage` pada perangkat pengguna.
-- **PWA/offline:** service worker menyimpan file aplikasi setelah kunjungan pertama. Website dapat dibuka kembali tanpa internet setelah berhasil dimuat dan di-cache.
-- **Responsif:** tampilan desktop, tablet, dan ponsel.
+- Materi mufradat tematik: sekolah, keluarga, kegiatan harian, makanan.
+- Hiwar: perkenalan, di kelas, perpustakaan, kantin, dan di rumah.
+- Terjemahan, transliterasi, contoh kalimat, serta fitur pelafalan suara browser jika didukung.
+- Latihan pilihan ganda dari materi.
+- Game petualangan dengan 5 lokasi dan 15 tantangan edukatif. Misi dibuka secara berurutan; pemain memperoleh bintang jika menjawab seluruh tantangan misi dengan benar.
+- Progres belajar tersimpan di localStorage.
+- Tampilan responsif dan animasi CSS.
+- PWA/service worker untuk penggunaan offline setelah kunjungan pertama melalui HTTPS/localhost.
 
-## Menjalankan di komputer
-Service worker dan fitur instalasi PWA membutuhkan `localhost` atau HTTPS. Cara termudah:
-
+## Menjalankan lokal
+Service worker membutuhkan localhost atau HTTPS. Jalankan salah satu:
 ```bash
 python -m http.server 8000
 ```
+Buka `http://localhost:8000`.
 
-Kemudian buka `http://localhost:8000`.
-
-Alternatif dengan Node.js:
-
+Atau:
 ```bash
 npx serve .
 ```
 
-## Deploy ke Vercel
+## Deploy ke GitHub dan Vercel
 1. Ekstrak ZIP ini.
-2. Buat repository baru di GitHub, lalu unggah seluruh isi folder (pastikan `index.html` berada di root repository).
-3. Masuk ke [Vercel](https://vercel.com), pilih **Add New → Project**, lalu impor repository GitHub tersebut.
-4. Framework Preset: **Other**. Build Command dan Output Directory dapat dikosongkan; Root Directory gunakan `./`.
-5. Klik **Deploy**. Tidak perlu environment variables atau database.
+2. Unggah seluruh isi folder ke repository GitHub. Pastikan `index.html` ada di root repository.
+3. Di Vercel pilih **Add New → Project**, lalu import repository tersebut.
+4. Framework Preset: **Other**. Kosongkan Build Command dan Install Command. Output Directory: `./`.
+5. Klik **Deploy**.
+
+Tidak membutuhkan database, environment variables, framework, atau API eksternal.
 
 ## Mode offline
-- Buka website yang sudah di-deploy ketika perangkat masih online.
-- Tunggu sampai halaman selesai dimuat agar service worker sempat menyimpan aset.
-- Setelah itu, website dapat dibuka kembali tanpa koneksi internet dari browser yang sama.
-- Untuk pengalaman seperti aplikasi, pilih **Install app / Add to Home Screen** jika browser mendukung.
-- Perubahan versi website akan tersinkron saat online. Jika melakukan pembaruan file, ubah nilai `CACHE_NAME` di `sw.js` (misalnya `lughati-v2`) agar cache lama diganti.
+Buka website yang sudah di-host ketika online satu kali dan tunggu halaman selesai dimuat. Service worker akan menyimpan app shell. Setelah itu website dapat dibuka lagi tanpa internet dari browser/perangkat yang sama. PWA install membutuhkan HTTPS atau localhost.
 
-## Catatan pengembangan
-- Progres belajar disimpan secara lokal pada browser/perangkat masing-masing, bukan di server.
-- Konten kosakata dapat diedit pada array `lessons` di `app.js`.
-- Soal kuis dapat ditambah pada array `questions` di `app.js`.
-- Pasangan permainan dapat diedit pada array `gamePairs` di `app.js`.
-- Tidak ada font, gambar, library, atau API eksternal yang dibutuhkan saat aplikasi berjalan.
+## Pengembangan konten
+Semua materi dan pertanyaan dapat diedit di `app.js`:
+- `vocab`: kosakata dan contoh kalimat.
+- `dialogs`: dialog hiwar.
+- `quizBank`: soal latihan.
+- `quests`: lokasi, cerita, dan tantangan petualangan.
+
+Catatan: konten ini merupakan materi awal tingkat pemula MTs dan dapat disesuaikan dengan buku ajar/Kurikulum Madrasah yang digunakan sekolah.

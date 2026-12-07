@@ -1,167 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b46">
-  <meta name="description" content="Lughati — platform belajar bahasa Arab interaktif dengan materi, latihan, dan permainan edukatif.">
-  <title>Lughati — Belajar Bahasa Arab</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<meta name="description" content="Lughati MTs — belajar mufradat dan hiwar melalui materi interaktif dan petualangan bahasa Arab.">
+<title>Lughati MTs | Petualangan Bahasa Arab</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" data-page="beranda" aria-label="Lughati beranda">
-        <span class="brand-mark">ل</span>
-        <span><strong>Lughati</strong><small>Ruang Belajar Arab</small></span>
-      </a>
-      <div class="side-label">MENU UTAMA</div>
-      <nav class="side-nav" aria-label="Navigasi utama">
-        <button class="nav-link active" data-page="beranda"><span>⌂</span> Beranda</button>
-        <button class="nav-link" data-page="materi"><span>▤</span> Materi</button>
-        <button class="nav-link" data-page="latihan"><span>✎</span> Latihan</button>
-        <button class="nav-link" data-page="game"><span>♧</span> Game Bahasa</button>
-        <button class="nav-link" data-page="progres"><span>◷</span> Progres Saya</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="offline-card">
-          <div class="offline-icon">⌁</div>
-          <div><strong>Belajar di mana saja</strong><p>Materi tersimpan agar bisa dibuka tanpa internet.</p></div>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="home"><span class="brand-icon">ل</span><span><b>Lughati</b><small>ARABIC LEARNING · MTs</small></span></a>
+    <div class="side-caption">RUANG BELAJAR</div>
+    <nav>
+      <button class="nav active" data-page="home"><i>⌂</i> Beranda</button>
+      <button class="nav" data-page="mufradat"><i>أ</i> Mufradat</button>
+      <button class="nav" data-page="hiwar"><i>☷</i> Hiwar / Muhadatsah</button>
+      <button class="nav" data-page="latihan"><i>✎</i> Latihan</button>
+      <button class="nav" data-page="petualangan"><i>⚑</i> Petualangan</button>
+      <button class="nav" data-page="progres"><i>✧</i> Progres Saya</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="offline-note"><span>◉</span><div><b>Siap belajar offline</b><small>Materi tersimpan di perangkatmu.</small></div></div>
+      <div class="student"><div class="student-avatar">ط</div><div><b>Pejuang Bahasa Arab</b><small>Petualang Pemula</small></div><span class="online-dot"></span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div class="crumb">Lughati <span>/</span> <b id="crumb">Beranda</b></div>
+      <div class="top-right"><span class="status"><i id="statusDot"></i><span id="statusText">Offline ready</span></span><button id="installBtn" class="install" hidden>⇩ Pasang</button><div class="top-avatar">ل</div></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="kicker pale">مَرْحَبًا بِطُلَّابِنَا · MARḤABAN!</div>
+          <h1>Bahasa Arab jadi<br><em>petualangan seru.</em></h1>
+          <p>Jelajahi kosakata, praktikkan percakapan, dan taklukkan misi bahasa Arab khusus tingkat Madrasah Tsanawiyah.</p>
+          <button class="btn btn-gold" data-go="petualangan">Mulai petualangan <span>➜</span></button>
+          <div class="hero-mini"><span>✦ Materi MTs</span><span>✦ Belajar sambil bermain</span><span>✦ Bisa offline</span></div>
         </div>
-        <div class="profile-mini">
-          <div class="avatar">ط</div>
-          <div><strong>Teman Lughati</strong><small>Penjelajah Bahasa</small></div>
-          <span class="profile-dot"></span>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="moon"></div>
+          <div class="floating-letter letter-a">ض</div><div class="floating-letter letter-b">ع</div>
+          <div class="book-stack"><div class="book book-back"></div><div class="book book-mid"></div><div class="book book-front"><span>العَرَبِيَّةُ</span><small>لغة جميلة</small></div></div>
+          <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+          <div class="hero-pill">LEVEL 01 <b>PEMULA</b></div>
         </div>
       </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
-        <div class="breadcrumb"><span>Ruang Belajar</span><b>/</b><strong id="pageTitle">Beranda</strong></div>
-        <div class="top-actions">
-          <div class="connection-pill"><i id="connectionDot"></i><span id="connectionText">Mode offline siap</span></div>
-          <button class="icon-button" id="installBtn" hidden title="Pasang aplikasi">⇩</button>
-          <div class="top-avatar">ط</div>
-        </div>
-      </header>
-
-      <section class="page active" id="page-beranda">
-        <div class="welcome-banner">
-          <div class="welcome-copy">
-            <span class="eyebrow light">أَهْلًا وَسَهْلًا · AHLAN WA SAHLAN</span>
-            <h1>Mulai perjalanan<br>bahasa Arabmu!</h1>
-            <p>Belajar sedikit demi sedikit, berlatih dengan percaya diri, dan temukan serunya bahasa Arab setiap hari.</p>
-            <button class="btn btn-light" data-go="materi">Mulai belajar <span>→</span></button>
-          </div>
-          <div class="banner-art" aria-hidden="true">
-            <div class="sun-orb"></div><div class="arch arch-back"></div><div class="arch arch-front"></div>
-            <div class="arabic-art">العَرَبِيَّةُ</div><div class="book-art">📖</div>
-            <div class="star star-one">✦</div><div class="star star-two">✧</div>
-          </div>
-          <div class="banner-pattern"></div>
-        </div>
-
-        <div class="section-heading">
-          <div><span class="eyebrow">RINGKASAN BELAJAR</span><h2>Perkembanganmu</h2></div>
-          <button class="text-link" data-go="progres">Lihat semua <span>→</span></button>
-        </div>
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-icon purple">▤</div><div><span>Materi dipelajari</span><strong id="statLessons">0 <small>/ 8</small></strong></div><div class="stat-mini">📚</div></article>
-          <article class="stat-card"><div class="stat-icon orange">✎</div><div><span>Jawaban benar</span><strong id="statCorrect">0</strong></div><div class="stat-mini">✓</div></article>
-          <article class="stat-card"><div class="stat-icon green">♧</div><div><span>Permainan selesai</span><strong id="statGames">0</strong></div><div class="stat-mini">★</div></article>
-        </div>
-
-        <div class="content-grid">
-          <section class="panel continue-panel">
-            <div class="panel-heading"><div><span class="eyebrow">LANJUTKAN BELAJAR</span><h3>Materi pilihan untukmu</h3></div><span class="soft-tag">Pemula</span></div>
-            <div class="lesson-feature">
-              <div class="lesson-symbol">ا ب ت</div>
-              <div class="lesson-info"><span class="lesson-category">DASAR BAHASA ARAB</span><h4>Mengenal Huruf Hijaiyah</h4><p>Kenali bentuk dan bunyi huruf Arab sebagai langkah pertamamu.</p><div class="lesson-meta"><span>◷ 8 menit</span><span>•</span><span>8 bagian</span></div></div>
-              <button class="round-arrow" data-lesson="huruf" aria-label="Buka materi huruf hijaiyah">→</button>
-            </div>
-            <div class="progress-line"><span id="homeProgressBar"></span></div>
-            <div class="progress-caption"><span>Progres belajar</span><strong id="homeProgressText">0% selesai</strong></div>
-          </section>
-          <section class="panel quote-panel">
-            <span class="quote-mark">“</span>
-            <span class="eyebrow">KATA HARI INI</span>
-            <div class="daily-arabic" dir="rtl">صَبَاحُ الْخَيْرِ</div>
-            <h3>Ṣabāḥul khair</h3>
-            <p>Selamat pagi</p>
-            <div class="quote-footer"><span class="tiny-spark">✦</span> Satu kata baru, satu langkah maju.</div>
-          </section>
-        </div>
-
-        <div class="section-heading compact-heading"><div><span class="eyebrow">JELAJAHI LUGHA﻿TI</span><h2>Pilih cara belajarmu</h2></div></div>
-        <div class="quick-grid">
-          <button class="quick-card" data-go="materi"><span class="quick-icon lavender">▤</span><span><strong>Materi ringkas</strong><small>Pelajari kosakata dan tata bahasa.</small></span><b>→</b></button>
-          <button class="quick-card" data-go="latihan"><span class="quick-icon peach">✎</span><span><strong>Latihan soal</strong><small>Uji pemahaman dengan kuis.</small></span><b>→</b></button>
-          <button class="quick-card" data-go="game"><span class="quick-icon mint">♧</span><span><strong>Game seru</strong><small>Belajar sambil bermain.</small></span><b>→</b></button>
-        </div>
-      </section>
-
-      <section class="page" id="page-materi">
-        <div class="page-intro"><span class="eyebrow">PERPUSTAKAAN LUGHA﻿TI</span><h1>Materi pembelajaran</h1><p>Mulai dari huruf, kosakata sehari-hari, hingga menyusun kalimat sederhana.</p></div>
-        <div class="filter-row">
-          <div class="search-wrap"><span>⌕</span><input id="lessonSearch" type="search" placeholder="Cari materi..." aria-label="Cari materi"></div>
-          <div class="filter-chips" id="lessonFilters"><button class="chip active" data-filter="Semua">Semua</button><button class="chip" data-filter="Dasar">Dasar</button><button class="chip" data-filter="Kosakata">Kosakata</button><button class="chip" data-filter="Tata bahasa">Tata bahasa</button></div>
-        </div>
-        <div class="lesson-grid" id="lessonGrid"></div>
-      </section>
-
-      <section class="page" id="page-latihan">
-        <div class="page-intro"><span class="eyebrow">UJI PEMAHAMANMU</span><h1>Latihan bahasa Arab</h1><p>Pilih jawaban yang paling tepat. Kerjakan dengan santai dan lihat hasil belajarmu.</p></div>
-        <div class="quiz-layout">
-          <div class="quiz-main panel" id="quizPanel">
-            <div class="quiz-top"><span class="soft-tag">Kuis pemula</span><span id="quizCounter">Soal 1 dari 5</span></div>
-            <div class="quiz-progress"><span id="quizProgress"></span></div>
-            <div class="question-kicker">PILIH JAWABAN YANG BENAR</div>
-            <div class="question-arabic" id="questionArabic" dir="rtl">كِتَابٌ</div>
-            <h2 id="questionText">Apa arti kata di atas?</h2>
-            <div class="answer-list" id="answerList"></div>
-            <div class="quiz-bottom"><span id="quizFeedback" aria-live="polite">Pilih satu jawaban untuk melanjutkan.</span><button class="btn btn-primary" id="nextQuestion" disabled>Berikutnya <span>→</span></button></div>
-          </div>
-          <aside class="quiz-aside">
-            <div class="panel tip-panel"><div class="tip-icon">✦</div><span class="eyebrow">TIPS BELAJAR</span><h3>Pelan-pelan, yang penting konsisten.</h3><p>Bacalah kata Arab dengan suara pelan. Mengulang kosakata membantu ingatanmu semakin kuat.</p></div>
-            <div class="panel quiz-score"><span class="eyebrow">HASIL TERAKHIR</span><strong id="lastScore">—</strong><span>Nilai latihanmu</span></div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="page" id="page-game">
-        <div class="page-intro"><span class="eyebrow">BELAJAR SAMBIL BERMAIN</span><h1>Waktunya bermain!</h1><p>Pasangkan kosakata Arab dengan artinya. Temukan semua pasangan untuk menyelesaikan permainan.</p></div>
-        <div class="game-stats"><div class="game-stat"><span>Pasangan ditemukan</span><strong id="matchCount">0 / 6</strong></div><div class="game-stat"><span>Percobaan</span><strong id="attemptCount">0</strong></div><div class="game-stat"><span>Waktu</span><strong id="gameTimer">00:00</strong></div><button class="btn btn-outline" id="resetGame">↻ Ulangi game</button></div>
-        <div class="game-board panel" id="gameBoard"></div>
-        <div class="game-message" id="gameMessage" aria-live="polite">Pilih dua kartu yang memiliki arti sama.</div>
-        <div class="game-help"><span>💡</span><p><strong>Cara bermain:</strong> Klik satu kartu berbahasa Arab, lalu pilih kartu arti yang sesuai. Jika cocok, keduanya akan tetap terbuka.</p></div>
-      </section>
-
-      <section class="page" id="page-progres">
-        <div class="page-intro"><span class="eyebrow">PERJALANAN BELAJARMU</span><h1>Progres saya</h1><p>Setiap langkah kecil adalah kemajuan. Terus semangat belajar!</p></div>
-        <div class="progress-overview">
-          <div class="panel overall-card"><div class="overall-ring" id="overallRing"><div><strong id="overallPercent">0%</strong><small>progres</small></div></div><div><span class="eyebrow">PENCAPAIAN</span><h2>Terus bertumbuh!</h2><p>Kamu sudah memulai perjalanan belajar bahasa Arab. Lanjutkan satu materi setiap hari.</p></div></div>
-          <div class="panel achievement-card"><span class="eyebrow">LENCANA BELAJAR</span><div class="achievement-list"><div class="achievement"><span class="medal">🌱</span><div><strong>Langkah Pertama</strong><small>Buka materi pertamamu</small></div><b id="badgeFirst">Belum</b></div><div class="achievement"><span class="medal">✍️</span><div><strong>Rajin Berlatih</strong><small>Jawab 5 soal dengan benar</small></div><b id="badgeQuiz">Belum</b></div><div class="achievement"><span class="medal">🧩</span><div><strong>Jago Mencocokkan</strong><small>Selesaikan satu permainan</small></div><b id="badgeGame">Belum</b></div></div></div>
-        </div>
-        <div class="panel history-panel"><div class="panel-heading"><div><span class="eyebrow">AKTIVITAS</span><h3>Ringkasan belajarmu</h3></div><button class="text-link" id="resetProgress">Atur ulang progres</button></div><div class="history-grid"><div><span>Materi selesai</span><strong id="progressLessons">0</strong></div><div><span>Jawaban benar</span><strong id="progressCorrect">0</strong></div><div><span>Game selesai</span><strong id="progressGames">0</strong></div><div><span>Total latihan</span><strong id="progressAttempts">0</strong></div></div></div>
-      </section>
-
-      <footer class="footer"><span>© 2026 Lughati</span><span>صَبْرٌ وَتَعَلُّمٌ · Sabar dan terus belajar</span></footer>
-    </main>
-  </div>
-
-  <div class="modal-backdrop" id="lessonModal" hidden>
-    <section class="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeModal" aria-label="Tutup">×</button>
-      <div class="modal-head"><span class="eyebrow" id="modalCategory">MATERI</span><h2 id="modalTitle">Judul materi</h2><p id="modalDesc"></p></div>
-      <div class="modal-content" id="modalContent"></div>
-      <div class="modal-footer"><span id="modalMeta">◷ 5 menit</span><button class="btn btn-primary" id="completeLesson">Tandai selesai <span>✓</span></button></div>
+      <div class="welcome-row"><div><div class="eyebrow">HALO, PEJUANG ILMU! 👋</div><h2>Siap belajar hari ini?</h2><p>Langkah kecil hari ini akan jadi kemampuan besar esok hari.</p></div><div class="streak"><span>🔥</span><div><b id="streakCount">0 hari</b><small>Semangat belajarmu</small></div></div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon purple">▤</div><div><small>Materi selesai</small><b id="statMateri">0</b></div><span class="stat-deco">✦</span></div>
+        <div class="stat"><div class="stat-icon orange">★</div><div><small>Total bintang</small><b id="statStars">0</b></div><span class="stat-deco">✧</span></div>
+        <div class="stat"><div class="stat-icon green">⚑</div><div><small>Misi ditaklukkan</small><b id="statMisi">0/5</b></div><span class="stat-deco">➜</span></div>
+      </div>
+      <div class="section-title"><div><div class="eyebrow">PILIH JALUR BELAJARMU</div><h2>Jelajahi dunia Lughati</h2></div><span class="section-note">Belajar sesuai ritmemu ✨</span></div>
+      <div class="feature-grid">
+        <button class="feature-card feat-vocab" data-go="mufradat"><span class="feature-symbol">أ ب ت</span><span class="feature-tag">KOSAKATA</span><b>Kenali Mufradat</b><small>Tambah perbendaharaan kata Arabmu.</small><span class="feature-arrow">↗</span></button>
+        <button class="feature-card feat-talk" data-go="hiwar"><span class="feature-symbol">مَرْحَبًا</span><span class="feature-tag">PERCAKAPAN</span><b>Latihan Hiwar</b><small>Berani berbicara dalam bahasa Arab.</small><span class="feature-arrow">↗</span></button>
+        <button class="feature-card feat-game" data-go="petualangan"><span class="feature-symbol">🗺️</span><span class="feature-tag">GAME EDUKASI</span><b>Petualangan Arab</b><small>Selesaikan misi dan kumpulkan bintang.</small><span class="feature-arrow">↗</span></button>
+      </div>
+      <div class="daily panel"><div class="daily-icon">💡</div><div><div class="eyebrow">KALIMAT HARI INI</div><div class="daily-ar" dir="rtl">اُطْلُبِ الْعِلْمَ مِنَ الْمَهْدِ إِلَى اللَّحْدِ</div><p><b>Uṭlubil-‘ilma minal-mahdi ilal-laḥdi</b> — Tuntutlah ilmu sejak buaian hingga liang lahat.</p></div><span class="daily-star">✦</span></div>
     </section>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js" defer></script>
+
+    <section class="page" id="page-mufradat">
+      <div class="page-heading"><div class="eyebrow">KAMUS MINI LUGHA﻿TI</div><h1>Jelajahi <em>Mufradat</em></h1><p>Perkaya kosakatamu dengan tema yang dekat dengan kehidupan siswa MTs.</p></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="vocabSearch" placeholder="Cari kosakata Arab atau Indonesia..." aria-label="Cari kosakata"></label><div class="chips" id="vocabFilters"><button class="chip active" data-filter="Semua">Semua</button><button class="chip" data-filter="Di Sekolah">Di Sekolah</button><button class="chip" data-filter="Keluarga">Keluarga</button><button class="chip" data-filter="Kegiatan Harian">Kegiatan Harian</button><button class="chip" data-filter="Makanan">Makanan</button></div></div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+
+    <section class="page" id="page-hiwar">
+      <div class="page-heading"><div class="eyebrow">PRAKTIK BERBICARA</div><h1>Ayo berlatih <em>Hiwar!</em></h1><p>Baca dialog, pahami maknanya, lalu coba ucapkan bersama temanmu.</p></div>
+      <div class="dialog-layout"><div class="dialog-list" id="dialogList"></div><div class="dialog-detail panel" id="dialogDetail"></div></div>
+    </section>
+
+    <section class="page" id="page-latihan">
+      <div class="page-heading"><div class="eyebrow">SAATNYA UNJUK KEMAMPUAN</div><h1>Uji pemahamanmu</h1><p>Soal diambil dari materi mufradat dan hiwar tingkat MTs.</p></div>
+      <div class="quiz-wrap"><div class="quiz panel"><div class="quiz-head"><span class="tag">LATIHAN MTs · LEVEL PEMULA</span><span id="quizNo">Soal 1/5</span></div><div class="quiz-track"><span id="quizTrack"></span></div><div class="quiz-kind" id="quizKind">MUFRADAT</div><div class="quiz-ar" id="quizArabic" dir="rtl">مَدْرَسَةٌ</div><h2 id="quizQuestion">Apa arti kata berikut?</h2><div class="options" id="quizOptions"></div><div class="quiz-footer"><span id="quizFeedback">Pilih satu jawaban terbaik.</span><button class="btn btn-primary" id="quizNext" disabled>Berikutnya →</button></div></div><aside class="quiz-side"><div class="panel tip"><span>🌟</span><div class="eyebrow">TIPS BELAJAR</div><h3>Jangan takut salah!</h3><p>Kesalahan adalah bagian dari proses belajar. Baca kembali dialog dan kosakata setelah mengerjakan soal.</p></div><div class="panel scorebox"><div class="eyebrow">SKOR TERAKHIR</div><b id="lastScore">—</b><small>Nilai latihanmu</small></div></aside></div>
+    </section>
+
+    <section class="page" id="page-petualangan">
+      <div class="page-heading"><div class="eyebrow">QUEST BAHASA ARAB · MODE PETUALANGAN</div><h1>Ekspedisi <em>Al-‘Arabiyyah</em></h1><p>Jelajahi lima lokasi. Selesaikan tantangan mufradat dan hiwar untuk membuka perjalanan berikutnya.</p></div>
+      <div class="adventure-banner"><div><span class="tag tag-gold">MISI UTAMA</span><h2>Temukan Bintang Bahasa!</h2><p>Kumpulkan 5 bintang dengan menuntaskan tantangan di setiap tempat.</p><div class="star-progress" id="starProgress"><span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span></div></div><div class="map-illustration"><div class="map-sun">☀</div><div class="map-cloud cloud-one"></div><div class="map-cloud cloud-two"></div><div class="map-hill hill-one"></div><div class="map-hill hill-two"></div><div class="map-path"></div><div class="map-flag">⚑</div></div></div>
+      <div class="quest-heading"><div><div class="eyebrow">PETA PETUALANGAN</div><h2>Pilih misimu</h2></div><span class="section-note">Selesaikan berurutan untuk membuka lokasi 🔐</span></div>
+      <div class="quest-grid" id="questGrid"></div>
+      <div class="quest-tip">🧭 <b>Petunjuk petualang:</b> Baca materi sebelum memulai misi. Setiap jawaban benar akan membantumu mendapatkan bintang.</div>
+    </section>
+
+    <section class="page" id="page-progres">
+      <div class="page-heading"><div class="eyebrow">CATATAN PERJALANANMU</div><h1>Progres <em>Petualang</em></h1><p>Semua pencapaianmu tersimpan di perangkat ini.</p></div>
+      <div class="progress-cards"><div class="panel progress-main"><div class="big-ring" id="bigRing"><div><b id="progressPercent">0%</b><small>petualangan</small></div></div><div><div class="eyebrow">TERUS MELANGKAH</div><h2>ما شاء الله!</h2><p>Setiap kosakata yang kamu kuasai adalah harta baru. Teruslah berlatih!</p></div></div><div class="panel progress-mini"><div class="eyebrow">KOLEKSI BINTANG</div><b id="progressStars">0 / 5</b><div class="starline" id="progressStarline">☆☆☆☆☆</div><small>Bintang dari misi petualangan</small></div></div>
+      <div class="panel achievement"><div class="eyebrow">PENCAPAIAN BELAJAR</div><div class="achievement-list"><div><span>📚</span><b>Pemburu Kosakata</b><small id="achVocab">Belum terbuka</small></div><div><span>🗣️</span><b>Pemberani Hiwar</b><small id="achHiwar">Belum terbuka</small></div><div><span>🏆</span><b>Penakluk Misi</b><small id="achQuest">Belum terbuka</small></div></div></div>
+      <button class="reset-link" id="resetAll">Atur ulang progres</button>
+    </section>
+    <footer class="footer"><span>© 2026 Lughati MTs</span><span>تَعَلَّمْ وَاسْتَمْتِعْ · Belajar dan bersenang-senang</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="questModal" hidden><div class="quest-modal panel" role="dialog" aria-modal="true" aria-labelledby="questTitle"><button class="close-modal" id="closeQuest">×</button><div class="quest-modal-top"><span class="tag tag-gold" id="questTag">MISI 01</span><span id="questStep">Tantangan 1/3</span></div><div class="quest-location" id="questEmoji">🏫</div><h2 id="questTitle">Gerbang Madrasah</h2><p id="questDesc">Selesaikan tantangan berikut!</p><div class="quest-question" id="questQuestion"></div><div class="quest-options" id="questOptions"></div><div class="quest-feedback" id="questFeedback" aria-live="polite"></div><div class="quest-modal-bottom"><span id="questReward">⭐ Hadiah: 1 bintang</span><button class="btn btn-primary" id="questNext" disabled>Lanjut →</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="./app.js" defer></script>
 </body>
 </html>

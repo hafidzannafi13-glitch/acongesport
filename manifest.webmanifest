@@ -1,12 +1,12 @@
 {
-  "name": "Lughati — Belajar Bahasa Arab",
-  "short_name": "Lughati",
-  "description": "Belajar bahasa Arab dengan materi, latihan, dan permainan interaktif.",
+  "name": "Lughati MTs — Petualangan Bahasa Arab",
+  "short_name": "Lughati MTs",
+  "description": "Belajar mufradat dan hiwar melalui game petualangan edukatif.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f8fa",
-  "theme_color": "#102b46",
+  "background_color": "#f5f7fb",
+  "theme_color": "#172b4d",
   "lang": "id",
   "icons": [
     {
