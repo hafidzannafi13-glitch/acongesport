@@ -1,0 +1,19 @@
+{
+  "name": "Lughati — Belajar Bahasa Arab",
+  "short_name": "Lughati",
+  "description": "Belajar bahasa Arab dengan materi, latihan, dan permainan interaktif.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fa",
+  "theme_color": "#102b46",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
